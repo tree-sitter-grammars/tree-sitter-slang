@@ -1,12 +1,12 @@
-const C = require('tree-sitter-c/grammar');
-const HLSL = require("tree-sitter-hlsl/grammar")
+import C from 'tree-sitter-c/grammar.js';
+import HLSL from "tree-sitter-hlsl/grammar.js";
 
 const PREC = Object.assign(C.PREC, {
     IS: C.PREC.RELATIONAL + 1,
     AS: C.PREC.RELATIONAL + 1,
 });
 
-module.exports = grammar(HLSL, {
+export default grammar(HLSL, {
     name: 'slang',
 
     conflicts: ($, original) => original.filter((s) => {
